@@ -2,43 +2,26 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
-  /* Radii */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
-  
-  /* Semantic Colors */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-primary: var(--primary);
-  --color-border: var(--border);
-  
-  /* Portfolio Accents */
-  --color-accent-sky: oklch(0.75 0.12 230);
-  --color-accent-red: oklch(0.65 0.25 25);
+
+  /* Professional Light Theme Colors */
+  --color-background: #f8fafc; /* Slate 50 */
+  --color-foreground: #0f172a; /* Slate 950 */
+  --color-card: #ffffff;
+  --color-primary: #2563eb; /* Professional Blue */
+  --color-border: #e2e8f0; /* Slate 200 */
 }
 
 :root {
-  /* Dark Mode Default Theme (Midnight Glass) */
-  --background: oklch(0.12 0.03 260);
-  --foreground: oklch(0.98 0.01 260);
-  
-  --card: oklch(0.18 0.04 260 / 0.7);
-  --border: oklch(1 0 0 / 0.1);
-  
-  --primary: oklch(0.75 0.12 230);
-  --primary-foreground: oklch(0.12 0.03 260);
-  
-  /* Glassmorphism Tokens */
-  --glass-bg: oklch(0.18 0.04 260 / 0.4);
-  --glass-border: oklch(1 0 0 / 0.1);
-  --glass-shadow: 0 8px 32px oklch(0 0 0 / 0.3);
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --border: #e2e8f0;
 }
 
 @layer base {
@@ -46,22 +29,19 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: 'Inter', system-ui, sans-serif;
-    background-image: 
-      radial-gradient(at 0% 0%, oklch(0.25 0.1 230 / 0.3) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, oklch(0.25 0.1 25 / 0.2) 0px, transparent 50%);
+    /* Removed radial gradient for a cleaner, editorial look */
   }
 }
 
-/* Glassmorphism Utilities */
+/* Professional Card Utilities */
 @utility glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background: white;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
 }
 
 @utility glass-strong {
-  background: oklch(0.18 0.04 260 / 0.7);
-  backdrop-filter: blur(24px);
-  border: 1px solid oklch(1 0 0 / 0.15);
+  background: white;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
 }
