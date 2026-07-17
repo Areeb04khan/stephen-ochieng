@@ -152,7 +152,6 @@ function Index() {
       {/* Hero, About, Portfolio, Experience, Education, Testimonials, and Contact sections would follow here using the same pattern, replacing inline styles with text-navy, bg-navy, or text-red-accent classes. */}
     </div>
   );
-}
 
       {/* Hero */}
       <section id="top" className="mx-auto w-[min(1100px,92%)] pt-14 pb-20 md:pt-24 md:pb-28">
@@ -425,7 +424,7 @@ function Index() {
       </footer>
     </div>
   );
-}
+      }}
 
 function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
   return (
