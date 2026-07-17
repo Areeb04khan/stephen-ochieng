@@ -154,11 +154,6 @@ function Index() {
   );
 }
 
-            Contact <ArrowRight className="h-3.5 w-3.5" />
-          </a>
-        </nav>
-      </header>
-
       {/* Hero */}
       <section id="top" className="mx-auto w-[min(1100px,92%)] pt-14 pb-20 md:pt-24 md:pb-28">
         <div className="grid items-center gap-10 md:grid-cols-[1.15fr_1fr]">
