@@ -424,7 +424,7 @@ function Index() {
       </footer>
     </div>
   );
-      }}
+      }
 
 function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
   return (
