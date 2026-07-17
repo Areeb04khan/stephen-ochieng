@@ -220,9 +220,7 @@ function Index() {
               }}
             />
             <div className="glass-strong overflow-hidden rounded-[2rem] p-3">
-              <img
-                src={headshotAsset.url}
-                alt="Stephen Odhiambo Ochieng — professional headshot"
+              <img src="/stephen-headshot.jpg" alt="Stephen Ochieng" 
                 className="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
                 loading="eager"
               />
