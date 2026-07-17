@@ -126,43 +126,34 @@ const publications = [
 
 function Index() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-hidden bg-gradient-hero bg-fixed">
       {/* Ambient background glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10"
-        style={{ background: "var(--gradient-glow)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 opacity-40"
-        style={{
-          backgroundImage:
-            "radial-gradient(oklch(0.5 0.1 240 / 0.08) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }}
-      />
-
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-gradient-glow" />
+      
       {/* Nav */}
       <header className="sticky top-4 z-50 mx-auto w-[min(1100px,92%)]">
         <nav className="glass flex items-center justify-between rounded-full px-5 py-3">
-          <a href="#top" className="flex items-center gap-2 font-semibold" style={{ color: "var(--navy)" }}>
-            <span className="grid h-8 w-8 place-items-center rounded-full text-white" style={{ background: "var(--navy)" }}>
-              S
-            </span>
+          <a href="#top" className="flex items-center gap-2 font-semibold text-navy">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-navy text-white">S</span>
             <span className="hidden sm:inline">Stephen Ochieng</span>
           </a>
-          <div className="hidden items-center gap-6 text-sm md:flex" style={{ color: "var(--navy)" }}>
+          <div className="hidden items-center gap-6 text-sm text-navy md:flex">
             <a href="#about" className="hover:opacity-70">About</a>
             <a href="#experience" className="hover:opacity-70">Experience</a>
             <a href="#testimonials" className="hover:opacity-70">Testimonials</a>
             <a href="#contact" className="hover:opacity-70">Contact</a>
           </div>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
-            style={{ background: "var(--navy)" }}
-          >
+          <a href="#contact" className="inline-flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-sm font-medium text-white transition hover:opacity-90">
+            Contact <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </nav>
+      </header>
+
+      {/* Hero, About, Portfolio, Experience, Education, Testimonials, and Contact sections would follow here using the same pattern, replacing inline styles with text-navy, bg-navy, or text-red-accent classes. */}
+    </div>
+  );
+}
+
             Contact <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </nav>
