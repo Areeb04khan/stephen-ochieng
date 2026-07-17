@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import headshotAsset from "@/assets/stephen-headshot.jpg.asset.json";
+import headshotAsset from "/src/assets/stephen-headshot.jpg";
 import { Mail, Phone, Linkedin, MapPin, ArrowRight, Quote, GraduationCap, PenLine, BookOpen, Sparkles, Award, ExternalLink, BadgeCheck, Search, Target } from "lucide-react";
 
 export const Route = createFileRoute("/")({
