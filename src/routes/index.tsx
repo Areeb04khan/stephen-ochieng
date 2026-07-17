@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import headshotAsset from "@/assets/stephen-headshot.jpg.asset.json";
-import { Mail, Phone, Linkedin, MapPin, ArrowRight, Quote, GraduationCap, PenLine, BookOpen, Sparkles, Award } from "lucide-react";
+import { Mail, Phone, Linkedin, MapPin, ArrowRight, Quote, GraduationCap, PenLine, BookOpen, Sparkles, Award, ExternalLink, BadgeCheck, Search, Target } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -46,14 +46,24 @@ const testimonials = [
 
 const experience = [
   {
-    role: "Advanced Editor",
+    role: "Senior Editor — Strategic Communications",
     company: "Opera News Kenya",
     period: "Feb 2019 – Present",
     points: [
-      "Review, edit, and approve high volumes of content daily across news, lifestyle, and entertainment.",
-      "Manage the CMS — overseeing workflows, scheduling, and publishing for a large contributor base.",
-      "Promoted twice: Associate Content Writer → Skilled Editor → Advanced Editor.",
+      "Manage high-traffic CMS workflows across news, lifestyle, and entertainment verticals.",
+      "Ensure editorial compliance and collaborate with East Africa operations.",
+      "Promoted twice: Associate Content Writer → Skilled Editor → Senior Editor.",
       "Onboard and mentor new writers with structured editorial feedback.",
+    ],
+  },
+  {
+    role: "Content Writer",
+    company: "Online Publications (Thrive Global, The Prime Focus)",
+    period: "Mar 2016 – Present",
+    points: [
+      "Published author with expertise in SEO, proofreading, and audience-focused storytelling.",
+      "Contribute long-form editorial to Thrive Global and The Prime Focus.",
+      "Craft content optimized for discovery, clarity, and reader engagement.",
     ],
   },
   {
@@ -68,12 +78,50 @@ const experience = [
 ];
 
 const skills = [
+  { icon: Target, label: "Strategic Communications" },
   { icon: PenLine, label: "Editorial Management" },
-  { icon: BookOpen, label: "Content Writing" },
+  { icon: Search, label: "SEO & Research" },
+  { icon: BookOpen, label: "Content Writing & Proofreading" },
   { icon: Sparkles, label: "Audience-Focused Storytelling" },
   { icon: GraduationCap, label: "Mentorship & Tutoring" },
   { icon: Award, label: "Fact-Checking & Accuracy" },
-  { icon: PenLine, label: "Curriculum Design" },
+  { icon: BadgeCheck, label: "Curriculum Design" },
+];
+
+const education = [
+  {
+    title: "BA (Hons.) English",
+    org: "Integral University, Lucknow, India",
+    period: "Dec 2020 – Jul 2023",
+  },
+  {
+    title: "Certificate in Computer & Information Sciences",
+    org: "Kenya Institute of Computer Studies",
+    period: "2012 · Distinction",
+  },
+  {
+    title: "Flowmingo Certified Partner",
+    org: "Credential ID 003404",
+    period: "Sep 2025 – Mar 2026",
+  },
+];
+
+const publications = [
+  {
+    name: "Thrive Global",
+    description: "Long-form editorial on wellbeing, communication, and professional growth.",
+    href: "https://community.thriveglobal.com/",
+  },
+  {
+    name: "The Prime Focus",
+    description: "News, lifestyle, and analysis features for a pan-African readership.",
+    href: "https://theprimefocus.co.ke/",
+  },
+  {
+    name: "Opera News Kenya",
+    description: "Senior editorial oversight across news, lifestyle & entertainment verticals.",
+    href: "https://www.dailyadvent.com/",
+  },
 ];
 
 function Index() {
@@ -132,27 +180,27 @@ function Index() {
               className="mt-5 text-5xl leading-[1.05] font-semibold tracking-tight md:text-7xl"
               style={{ fontFamily: "Fraunces, serif", color: "var(--navy)" }}
             >
-              Stephen Odhiambo <span style={{ fontStyle: "italic" }}>Ochieng</span>
+              Editorial <span style={{ fontStyle: "italic" }}>Excellence</span> & Strategic Communications
             </h1>
             <p className="mt-4 max-w-xl text-base md:text-lg" style={{ color: "oklch(0.35 0.05 260)" }}>
-              Content Writer · Editor · English Language Tutor. Passionate storyteller and editorial
-              professional with over seven years of experience in digital publishing and content
-              management.
+              I'm Stephen Ochieng — Content Writer, English Language Teacher & Strategist. Professional
+              writer with over 7 years of hands-on experience, specializing in SEO, proofreading, and
+              online publication.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href="#contact"
+                href="#portfolio"
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white shadow-lg transition hover:translate-y-[-1px]"
                 style={{ background: "var(--navy)", boxShadow: "0 10px 30px oklch(0.3 0.1 260 / 0.3)" }}
               >
-                Contact Me <ArrowRight className="h-4 w-4" />
+                View My Portfolio <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#testimonials"
+                href="#contact"
                 className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
                 style={{ color: "var(--navy)" }}
               >
-                Student stories
+                Book a Consultation
               </a>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-6 text-sm" style={{ color: "oklch(0.4 0.05 260)" }}>
@@ -183,15 +231,15 @@ function Index() {
               className="glass-tint-sunny absolute -bottom-5 -left-5 rounded-2xl px-4 py-3 text-xs font-medium"
               style={{ color: "var(--navy)" }}
             >
-              <div className="text-[10px] opacity-70">Advanced Editor</div>
+              <div className="text-[10px] opacity-70">Senior Editor</div>
               <div>Opera News Kenya</div>
             </div>
             <div
               className="glass-tint-sky absolute -top-4 -right-4 rounded-2xl px-4 py-3 text-xs font-medium"
               style={{ color: "var(--navy)" }}
             >
-              <div className="text-[10px] opacity-70">BA (Hons)</div>
-              <div>English · Integral Uni.</div>
+              <div className="text-[10px] opacity-70">Certified</div>
+              <div>Flowmingo Partner</div>
             </div>
           </div>
         </div>
@@ -203,17 +251,18 @@ function Index() {
         <div className="glass mt-8 grid gap-8 rounded-3xl p-8 md:grid-cols-3 md:p-10">
           <div className="md:col-span-2">
             <p className="text-base leading-relaxed md:text-lg" style={{ color: "oklch(0.3 0.06 260)" }}>
-              I've built a career around one consistent mission: turning information into
-              communication that actually connects. As <strong>Advanced Editor at Opera News
-              Kenya</strong>, I review and shape high volumes of digital content daily — from news
-              to lifestyle — while managing CMS workflows and mentoring new writers. Alongside that,
-              I teach English one-on-one and in small groups, helping learners from foundational
-              literacy to advanced professional writing.
+              As a storyteller and editorial professional, I specialize in the intersection of sharp
+              editorial judgment and strategic communication. My background as <strong>Senior Editor
+              at Opera News Kenya</strong> has honed my ability to maintain high standards under
+              pressure, while my private tutoring practice allows me to apply these same skills to
+              help learners find their voice.
             </p>
             <p className="mt-4 text-base leading-relaxed" style={{ color: "oklch(0.35 0.05 260)" }}>
-              I hold a <strong>Bachelor of Arts (Honours) in English</strong> from Integral
-              University, Lucknow, and I'm committed to editorial standards, clarity, and the kind
-              of language instruction that builds real confidence.
+              I'm a published author with work featured on <strong>Thrive Global</strong> and{" "}
+              <strong>The Prime Focus</strong>, and I hold a <strong>BA (Hons.) in English</strong>{" "}
+              from Integral University, Lucknow. Whether managing news verticals or designing
+              bespoke English curricula, my mission remains consistent: turning information into
+              communication that actually connects.
             </p>
           </div>
           <div className="grid gap-3">
@@ -221,6 +270,37 @@ function Index() {
             <Stat value="2×" label="Promotions at Opera News" />
             <Stat value="1000s" label="Articles edited & approved" />
           </div>
+        </div>
+      </section>
+
+      {/* Portfolio / Publications */}
+      <section id="portfolio" className="mx-auto w-[min(1100px,92%)] py-16">
+        <SectionHeading kicker="Published Work" title="Where my writing lives" />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {publications.map((p) => (
+            <a
+              key={p.name}
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass group flex flex-col justify-between rounded-3xl p-6 transition hover:translate-y-[-2px]"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xl font-semibold" style={{ color: "var(--navy)", fontFamily: "Fraunces, serif" }}>
+                    {p.name}
+                  </h3>
+                  <ExternalLink className="h-4 w-4 opacity-60 transition group-hover:opacity-100" style={{ color: "var(--navy)" }} />
+                </div>
+                <p className="mt-3 text-sm leading-relaxed" style={{ color: "oklch(0.35 0.05 260)" }}>
+                  {p.description}
+                </p>
+              </div>
+              <span className="mt-5 text-xs font-medium uppercase tracking-widest" style={{ color: "var(--red-accent)" }}>
+                Visit publication →
+              </span>
+            </a>
+          ))}
         </div>
       </section>
 
@@ -259,6 +339,25 @@ function Index() {
               </span>
               <span className="text-sm font-medium" style={{ color: "var(--navy)" }}>{label}</span>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Education & Certifications */}
+      <section id="education" className="mx-auto w-[min(1100px,92%)] py-16">
+        <SectionHeading kicker="Education & Certifications" title="Credentials & continuous learning" />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {education.map((e) => (
+            <article key={e.title} className="glass rounded-3xl p-6">
+              <span className="grid h-10 w-10 place-items-center rounded-xl text-white" style={{ background: "var(--navy)" }}>
+                <GraduationCap className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold" style={{ color: "var(--navy)", fontFamily: "Fraunces, serif" }}>
+                {e.title}
+              </h3>
+              <div className="mt-1 text-sm" style={{ color: "oklch(0.35 0.05 260)" }}>{e.org}</div>
+              <div className="mt-2 text-xs" style={{ color: "var(--red-accent)" }}>{e.period}</div>
+            </article>
           ))}
         </div>
       </section>
