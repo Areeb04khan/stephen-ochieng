@@ -128,7 +128,7 @@ const publications = [
 
 function Index() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-gradient-hero bg-fixed">
+    <div className="page-shell relative min-h-screen overflow-x-hidden bg-gradient-hero bg-fixed">
       <BookLoader />
       <FlyersBackground />
       {/* Ambient background glow */}
