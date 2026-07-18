@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Mail, Phone, Linkedin, MapPin, ArrowRight, Quote, GraduationCap, PenLine, BookOpen, Sparkles, Award, ExternalLink, BadgeCheck, Search, Target } from "lucide-react";
+import { Mail, Phone, Linkedin, MapPin, ArrowRight, Quote, GraduationCap, PenLine, BookOpen, Sparkles, Award, ExternalLink, BadgeCheck, Search, Target, Check } from "lucide-react";
+import { BookLoader } from "@/components/BookLoader";
+import { FlyersBackground } from "@/components/FlyersBackground";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -127,6 +129,8 @@ const publications = [
 function Index() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-gradient-hero bg-fixed">
+      <BookLoader />
+      <FlyersBackground />
       {/* Ambient background glow */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-gradient-glow" />
       
@@ -140,6 +144,7 @@ function Index() {
           <div className="hidden items-center gap-6 text-sm text-navy md:flex">
             <a href="#about" className="hover:opacity-70">About</a>
             <a href="#experience" className="hover:opacity-70">Experience</a>
+            <a href="#pricing" className="hover:opacity-70">Pricing</a>
             <a href="#testimonials" className="hover:opacity-70">Testimonials</a>
             <a href="#contact" className="hover:opacity-70">Contact</a>
           </div>
@@ -342,7 +347,45 @@ function Index() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Pricing */}
+      <section id="pricing" className="mx-auto w-[min(1100px,92%)] py-16 relative z-10">
+        <SectionHeading kicker="Tutoring Pricing" title="Invest in your English fluency" />
+        <p className="mt-3 max-w-2xl text-sm md:text-base" style={{ color: "oklch(0.4 0.05 260)" }}>
+          Monthly programs with structured lessons, personalized feedback, and progress tracking.
+          Choose the level that matches your goals.
+        </p>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <PricingCard
+            title="Basic English Skills"
+            price="100"
+            tagline="For beginners & lower-intermediate learners building everyday confidence."
+            features={[
+              "Listening & Speaking fundamentals",
+              "Reading & Writing foundations",
+              "Core Grammar (parts of speech, tenses)",
+              "Everyday Vocabulary development",
+              "Pronunciation & fluency practice",
+              "Basic Public Speaking",
+            ]}
+          />
+          <PricingCard
+            title="Advanced English Skills"
+            price="130"
+            highlight
+            tagline="For professional, academic & leadership-level communication."
+            features={[
+              "Advanced Listening & Critical thinking",
+              "Debate, Negotiation & Presentation skills",
+              "Academic & Professional Writing",
+              "Advanced Grammar & Discourse Analysis",
+              "Business & Cross-cultural Communication",
+              "Research & Argument construction",
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* Testimonials (moved) */}
       <section id="testimonials" className="mx-auto w-[min(1100px,92%)] py-16">
         <SectionHeading kicker="Student Testimonials" title="Real voices, real transformation" />
         <div className="mt-8 columns-1 gap-6 md:columns-2 lg:columns-3">
@@ -483,5 +526,69 @@ function ContactLink({
       </span>
       <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" style={{ color: "var(--navy)" }} />
     </a>
+  );
+}
+
+function PricingCard({
+  title,
+  price,
+  tagline,
+  features,
+  highlight,
+}: {
+  title: string;
+  price: string;
+  tagline: string;
+  features: string[];
+  highlight?: boolean;
+}) {
+  return (
+    <article
+      className={`relative rounded-3xl p-8 ${highlight ? "glass-strong" : "glass"}`}
+      style={
+        highlight
+          ? { boxShadow: "0 20px 50px -20px oklch(0.3 0.1 260 / 0.35)", borderColor: "var(--navy)" }
+          : undefined
+      }
+    >
+      {highlight && (
+        <span
+          className="absolute -top-3 right-6 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-white"
+          style={{ background: "var(--red-accent)" }}
+        >
+          Most Popular
+        </span>
+      )}
+      <h3 className="text-2xl font-semibold" style={{ color: "var(--navy)", fontFamily: "Fraunces, serif" }}>
+        {title}
+      </h3>
+      <p className="mt-2 text-sm" style={{ color: "oklch(0.4 0.05 260)" }}>{tagline}</p>
+      <div className="mt-6 flex items-baseline gap-1">
+        <span className="text-sm font-medium" style={{ color: "var(--red-accent)" }}>USD</span>
+        <span className="text-5xl font-semibold" style={{ color: "var(--navy)", fontFamily: "Fraunces, serif" }}>
+          ${price}
+        </span>
+        <span className="text-sm" style={{ color: "oklch(0.45 0.05 260)" }}>/month</span>
+      </div>
+      <ul className="mt-6 space-y-3">
+        {features.map((f) => (
+          <li key={f} className="flex items-start gap-2 text-sm" style={{ color: "oklch(0.3 0.05 260)" }}>
+            <Check className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--red-accent)" }} />
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
+      <a
+        href="#contact"
+        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition hover:translate-y-[-1px]"
+        style={
+          highlight
+            ? { background: "var(--navy)", color: "white" }
+            : { background: "white", color: "var(--navy)", border: "1px solid var(--navy)" }
+        }
+      >
+        Enroll now <ArrowRight className="h-4 w-4" />
+      </a>
+    </article>
   );
 }
