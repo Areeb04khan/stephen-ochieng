@@ -347,11 +347,6 @@ function Index() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section id="testimonials" className="mx-auto w-[min(1100px,92%)] py-16">
-        {null}
-      </section>
-
       {/* Pricing */}
       <section id="pricing" className="mx-auto w-[min(1100px,92%)] py-16 relative z-10">
         <SectionHeading kicker="Tutoring Pricing" title="Invest in your English fluency" />
@@ -391,7 +386,7 @@ function Index() {
       </section>
 
       {/* Testimonials (moved) */}
-      <section className="mx-auto w-[min(1100px,92%)] py-16">
+      <section id="testimonials" className="mx-auto w-[min(1100px,92%)] py-16">
         <SectionHeading kicker="Student Testimonials" title="Real voices, real transformation" />
         <div className="mt-8 columns-1 gap-6 md:columns-2 lg:columns-3">
           {testimonials.map((t) => (
