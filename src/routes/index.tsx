@@ -94,17 +94,16 @@ const education = [
   {
     title: "BA (Hons.) English",
     org: "Integral University, Lucknow, India",
-    period: "Dec 2020 – Jul 2023",
   },
   {
     title: "Certificate in Computer & Information Sciences",
     org: "Kenya Institute of Computer Studies",
-    period: "2012 · Distinction",
+     Distinction",
   },
   {
     title: "Flowmingo Certified Partner",
     org: "Credential ID 003404",
-    period: "Sep 2025 – Mar 2026",
+    
   },
 ];
 
