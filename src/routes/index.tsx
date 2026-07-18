@@ -528,3 +528,67 @@ function ContactLink({
     </a>
   );
 }
+
+function PricingCard({
+  title,
+  price,
+  tagline,
+  features,
+  highlight,
+}: {
+  title: string;
+  price: string;
+  tagline: string;
+  features: string[];
+  highlight?: boolean;
+}) {
+  return (
+    <article
+      className={`relative rounded-3xl p-8 ${highlight ? "glass-strong" : "glass"}`}
+      style={
+        highlight
+          ? { boxShadow: "0 20px 50px -20px oklch(0.3 0.1 260 / 0.35)", borderColor: "var(--navy)" }
+          : undefined
+      }
+    >
+      {highlight && (
+        <span
+          className="absolute -top-3 right-6 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-white"
+          style={{ background: "var(--red-accent)" }}
+        >
+          Most Popular
+        </span>
+      )}
+      <h3 className="text-2xl font-semibold" style={{ color: "var(--navy)", fontFamily: "Fraunces, serif" }}>
+        {title}
+      </h3>
+      <p className="mt-2 text-sm" style={{ color: "oklch(0.4 0.05 260)" }}>{tagline}</p>
+      <div className="mt-6 flex items-baseline gap-1">
+        <span className="text-sm font-medium" style={{ color: "var(--red-accent)" }}>USD</span>
+        <span className="text-5xl font-semibold" style={{ color: "var(--navy)", fontFamily: "Fraunces, serif" }}>
+          ${price}
+        </span>
+        <span className="text-sm" style={{ color: "oklch(0.45 0.05 260)" }}>/month</span>
+      </div>
+      <ul className="mt-6 space-y-3">
+        {features.map((f) => (
+          <li key={f} className="flex items-start gap-2 text-sm" style={{ color: "oklch(0.3 0.05 260)" }}>
+            <Check className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--red-accent)" }} />
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
+      <a
+        href="#contact"
+        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition hover:translate-y-[-1px]"
+        style={
+          highlight
+            ? { background: "var(--navy)", color: "white" }
+            : { background: "white", color: "var(--navy)", border: "1px solid var(--navy)" }
+        }
+      >
+        Enroll now <ArrowRight className="h-4 w-4" />
+      </a>
+    </article>
+  );
+}
