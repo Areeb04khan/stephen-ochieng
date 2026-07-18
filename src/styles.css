@@ -191,7 +191,7 @@
 
 /* ===== Flyers Background (realistic paper) ===== */
 .flyers-bg {
-  position: fixed; inset: 0; z-index: -5;
+  position: fixed; inset: 0; z-index: 0;
   pointer-events: none; overflow: hidden;
 }
 .flyer {
