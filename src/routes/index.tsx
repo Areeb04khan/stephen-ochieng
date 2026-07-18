@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Mail, Phone, Linkedin, MapPin, ArrowRight, Quote, GraduationCap, PenLine, BookOpen, Sparkles, Award, ExternalLink, BadgeCheck, Search, Target } from "lucide-react";
+import { Mail, Phone, Linkedin, MapPin, ArrowRight, Quote, GraduationCap, PenLine, BookOpen, Sparkles, Award, ExternalLink, BadgeCheck, Search, Target, Check } from "lucide-react";
+import { BookLoader } from "@/components/BookLoader";
+import { FlyersBackground } from "@/components/FlyersBackground";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -127,6 +129,8 @@ const publications = [
 function Index() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-gradient-hero bg-fixed">
+      <BookLoader />
+      <FlyersBackground />
       {/* Ambient background glow */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-gradient-glow" />
       
@@ -140,6 +144,7 @@ function Index() {
           <div className="hidden items-center gap-6 text-sm text-navy md:flex">
             <a href="#about" className="hover:opacity-70">About</a>
             <a href="#experience" className="hover:opacity-70">Experience</a>
+            <a href="#pricing" className="hover:opacity-70">Pricing</a>
             <a href="#testimonials" className="hover:opacity-70">Testimonials</a>
             <a href="#contact" className="hover:opacity-70">Contact</a>
           </div>
@@ -344,6 +349,49 @@ function Index() {
 
       {/* Testimonials */}
       <section id="testimonials" className="mx-auto w-[min(1100px,92%)] py-16">
+        {null}
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="mx-auto w-[min(1100px,92%)] py-16 relative z-10">
+        <SectionHeading kicker="Tutoring Pricing" title="Invest in your English fluency" />
+        <p className="mt-3 max-w-2xl text-sm md:text-base" style={{ color: "oklch(0.4 0.05 260)" }}>
+          Monthly programs with structured lessons, personalized feedback, and progress tracking.
+          Choose the level that matches your goals.
+        </p>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <PricingCard
+            title="Basic English Skills"
+            price="100"
+            tagline="For beginners & lower-intermediate learners building everyday confidence."
+            features={[
+              "Listening & Speaking fundamentals",
+              "Reading & Writing foundations",
+              "Core Grammar (parts of speech, tenses)",
+              "Everyday Vocabulary development",
+              "Pronunciation & fluency practice",
+              "Basic Public Speaking",
+            ]}
+          />
+          <PricingCard
+            title="Advanced English Skills"
+            price="130"
+            highlight
+            tagline="For professional, academic & leadership-level communication."
+            features={[
+              "Advanced Listening & Critical thinking",
+              "Debate, Negotiation & Presentation skills",
+              "Academic & Professional Writing",
+              "Advanced Grammar & Discourse Analysis",
+              "Business & Cross-cultural Communication",
+              "Research & Argument construction",
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* Testimonials (moved) */}
+      <section className="mx-auto w-[min(1100px,92%)] py-16">
         <SectionHeading kicker="Student Testimonials" title="Real voices, real transformation" />
         <div className="mt-8 columns-1 gap-6 md:columns-2 lg:columns-3">
           {testimonials.map((t) => (
