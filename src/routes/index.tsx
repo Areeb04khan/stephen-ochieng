@@ -98,14 +98,13 @@ const education = [
   {
     title: "Certificate in Computer & Information Sciences",
     org: "Kenya Institute of Computer Studies",
-     Distinction",
   },
   {
     title: "Flowmingo Certified Partner",
     org: "Credential ID 003404",
-    
   },
 ];
+
 
 const publications = [
   {
