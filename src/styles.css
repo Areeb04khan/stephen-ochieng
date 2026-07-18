@@ -194,6 +194,12 @@
   position: fixed; inset: 0; z-index: 0;
   pointer-events: none; overflow: hidden;
 }
+.page-shell > header,
+.page-shell > section,
+.page-shell > footer {
+  position: relative;
+  z-index: 2;
+}
 .flyer {
   position: absolute;
   width: 150px; height: 200px;
