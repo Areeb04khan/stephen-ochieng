@@ -59,16 +59,6 @@ const experience = [
     ],
   },
   {
-    role: "Content Writer",
-    company: "Online Publications (Thrive Global, The Prime Focus)",
-    period: "Mar 2016 – Present",
-    points: [
-      "Published author with expertise in SEO, proofreading, and audience-focused storytelling.",
-      "Contribute long-form editorial to Thrive Global and The Prime Focus.",
-      "Craft content optimized for discovery, clarity, and reader engagement.",
-    ],
-  },
-  {
     role: "English Language Tutor",
     company: "Private Practice",
     period: "Ongoing",
