@@ -102,11 +102,7 @@ const publications = [
     description: "Long-form editorial on wellbeing, communication, and professional growth.",
     href: "https://community.thriveglobal.com/",
   },
-  {
-    name: "The Prime Focus",
-    description: "News, lifestyle, and analysis features for a pan-African readership.",
-    href: "https://theprimefocus.co.ke/",
-  },
+  
   {
     name: "Opera News Kenya",
     description: "Senior editorial oversight across news, lifestyle & entertainment verticals.",
