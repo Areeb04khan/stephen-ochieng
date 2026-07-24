@@ -325,7 +325,9 @@ function Index() {
                 {e.title}
               </h3>
               <div className="mt-1 text-sm" style={{ color: "oklch(0.35 0.05 260)" }}>{e.org}</div>
-              <div className="mt-2 text-xs" style={{ color: "var(--red-accent)" }}>{e.period}</div>
+              {"period" in e && (e as { period?: string }).period && (
+                <div className="mt-2 text-xs" style={{ color: "var(--red-accent)" }}>{(e as { period?: string }).period}</div>
+              )}
             </article>
           ))}
         </div>
