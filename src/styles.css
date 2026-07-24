@@ -202,25 +202,32 @@
 }
 .flyer {
   position: absolute;
-  width: 150px; height: 200px;
-  background: #fdfcf7;
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  width: 160px; height: 210px;
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.9), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(15,23,42,0.02) 0 1px, transparent 1px 3px),
+    #f6f1e2;
+  border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 2px;
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.08),
-    0 8px 16px -6px rgba(15, 23, 42, 0.12);
-  opacity: 0.5;
+    0 1px 1px rgba(15, 23, 42, 0.04),
+    0 6px 14px -8px rgba(15, 23, 42, 0.10);
+  opacity: 0.28;
   padding: 14px 12px;
   font-family: 'Fraunces', serif;
   color: #0f172a;
   overflow: hidden;
+  filter: saturate(0.75);
 }
 .flyer::after {
-  /* subtle paper texture / fold */
+  /* paper grain + subtle fold */
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(120deg, transparent 45%, rgba(15,23,42,0.04) 50%, transparent 55%);
+  background:
+    linear-gradient(120deg, transparent 46%, rgba(15,23,42,0.05) 50%, transparent 54%),
+    radial-gradient(80% 60% at 100% 100%, rgba(15,23,42,0.08), transparent 60%);
   pointer-events: none;
+  mix-blend-mode: multiply;
 }
 .flyer .flyer-eyebrow {
   font-size: 7px; letter-spacing: 2px; text-transform: uppercase;
@@ -245,6 +252,36 @@
   padding-top: 6px;
   display: flex; justify-content: space-between;
 }
-.flyer.tint-sky { background: #f0f7ff; }
-.flyer.tint-cream { background: #fefbe8; }
-.flyer.tint-rose { background: #fff5f5; }
+.flyer.tint-sky { background:
+  radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.9), transparent 60%),
+  repeating-linear-gradient(0deg, rgba(15,23,42,0.02) 0 1px, transparent 1px 3px),
+  #e8f1fb; }
+.flyer.tint-cream { background:
+  radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.9), transparent 60%),
+  repeating-linear-gradient(0deg, rgba(15,23,42,0.02) 0 1px, transparent 1px 3px),
+  #f7f1d8; }
+.flyer.tint-rose { background:
+  radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.9), transparent 60%),
+  repeating-linear-gradient(0deg, rgba(15,23,42,0.02) 0 1px, transparent 1px 3px),
+  #fbe8e8; }
+
+/* Softening veil over flyers so main content pops */
+.flyers-bg::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(248,250,252,0.55), rgba(248,250,252,0.75));
+  pointer-events: none;
+}
+
+/* Content readability: give sections a soft opaque backing */
+.page-shell > header,
+.page-shell > section,
+.page-shell > footer {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.page-shell > header {
+  background: rgba(255,255,255,0.85);
+  border-bottom: 1px solid rgba(15,23,42,0.06);
+}
