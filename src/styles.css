@@ -15,6 +15,14 @@
   --color-card: #ffffff;
   --color-primary: #2563eb;
   --color-border: #e2e8f0;
+
+  --color-atelier-navy: #14284a;
+  --color-atelier-gold: #967126;
+  --color-atelier-ivory: #f7f3e8;
+  --color-atelier-paper: #fffdf8;
+  --color-atelier-muted: #596575;
+  --color-atelier-line: #e4dac3;
+  --font-atelier-serif: "Fraunces", Georgia, serif;
 }
 
 :root {

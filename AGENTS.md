@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep Stephen Ochieng’s portfolio at `/` and Mensché English Atelier at `/atelier` so the two brands remain distinct.

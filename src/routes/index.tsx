@@ -1,10 +1,31 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Mail, Phone, Linkedin, MapPin, ArrowRight, Quote, GraduationCap, PenLine, BookOpen, Sparkles, Award, ExternalLink, BadgeCheck, Search, Target, Check } from "lucide-react";
 import { BookLoader } from "@/components/BookLoader";
 import { FlyersBackground } from "@/components/FlyersBackground";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Stephen Ochieng | Content Writer, Editor & English Tutor" },
+      {
+        name: "description",
+        content:
+          "Meet Stephen Odhiambo Ochieng, Senior Editor at Opera News and an English language tutor in Nairobi.",
+      },
+      {
+        property: "og:title",
+        content: "Stephen Ochieng | Content Writer & English Tutor",
+      },
+      {
+        property: "og:description",
+        content:
+          "Editorial strategy, published writing, and practical English tutoring from Stephen Odhiambo Ochieng.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
@@ -132,6 +153,9 @@ function Index() {
             <a href="#testimonials" className="hover:opacity-70">Testimonials</a>
             <a href="#contact" className="hover:opacity-70">Contact</a>
           </div>
+          <Link to="/atelier" className="text-sm font-medium text-navy transition hover:opacity-70">
+            English Atelier
+          </Link>
           <a href="#contact" className="inline-flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-sm font-medium text-white transition hover:opacity-90">
             Contact <ArrowRight className="h-3.5 w-3.5" />
           </a>
